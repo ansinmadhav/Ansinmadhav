@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ansin Madhav S J — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0d1f3c;
+  --navy2:#1a3557;
+  --blue:#2980b9;
+  --blue2:#3498db;
+  --accent:#f39c12;
+  --light:#f0f6fc;
+  --white:#ffffff;
+  --gray:#64748b;
+  --lightgray:#e8f0f8;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(13,31,60,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(41,128,185,0.2)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white);letter-spacing:-0.5px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(41,128,185,0.15) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(243,156,18,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:900px;margin:0 auto;width:100%}
+.hero-tag{display:inline-block;background:rgba(41,128,185,0.2);border:1px solid rgba(41,128,185,0.4);color:var(--blue2);padding:0.4rem 1rem;border-radius:100px;font-size:0.8rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:1rem}
+.hero h1 .name{display:block;color:var(--white)}
+.hero h1 .role{display:block;color:var(--blue2)}
+.hero-desc{font-size:1.1rem;color:rgba(255,255,255,0.6);max-width:550px;line-height:1.7;margin-bottom:2.5rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:var(--white);padding:0.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:all 0.2s;display:inline-block}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--white);padding:0.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:0.95rem;border:1px solid rgba(255,255,255,0.3);transition:all 0.2s;display:inline-block}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap}
+.stat-item .num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--white)}
+.stat-item .num span{color:var(--accent)}
+.stat-item .label{font-size:0.8rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-top:0.2rem}
+
+section{padding:5rem 2rem}
+.section-inner{max-width:900px;margin:0 auto}
+.section-label{font-size:0.75rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--blue2);margin-bottom:0.5rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;color:var(--white);margin-bottom:1rem}
+.section-sub{color:rgba(255,255,255,0.5);font-size:1rem;line-height:1.7;max-width:500px;font-weight:300;margin-bottom:3rem}
+
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.about-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:2rem;transition:border-color 0.2s}
+.about-card:hover{border-color:rgba(41,128,185,0.4)}
+.about-card .icon{font-size:1.6rem;margin-bottom:1rem}
+.about-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:0.5rem}
+.about-card p{font-size:0.9rem;color:rgba(255,255,255,0.55);line-height:1.6;font-weight:300}
+
+.skills-bg{background:rgba(255,255,255,0.02)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.skill-cat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1.5rem}
+.skill-cat h4{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-tag{background:rgba(41,128,185,0.15);border:1px solid rgba(41,128,185,0.25);color:rgba(255,255,255,0.8);padding:0.3rem 0.7rem;border-radius:6px;font-size:0.8rem}
+
+.exp-list{display:flex;flex-direction:column;gap:1.5rem}
+.exp-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.8rem;display:flex;gap:1.5rem;transition:border-color 0.2s}
+.exp-card:hover{border-color:rgba(41,128,185,0.4)}
+.exp-dot{width:44px;height:44px;border-radius:10px;background:rgba(41,128,185,0.2);border:1px solid rgba(41,128,185,0.3);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.exp-body{flex:1}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.3rem;flex-wrap:wrap;gap:0.5rem}
+.exp-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white)}
+.exp-duration{font-size:0.78rem;color:var(--accent);background:rgba(243,156,18,0.12);border:1px solid rgba(243,156,18,0.25);padding:0.2rem 0.6rem;border-radius:100px;font-weight:500}
+.exp-company{font-size:0.88rem;color:var(--blue2);font-weight:500;margin-bottom:0.6rem}
+.exp-desc{font-size:0.87rem;color:rgba(255,255,255,0.55);line-height:1.6;font-weight:300}
+
+.certs-bg{background:rgba(255,255,255,0.02)}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.cert-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:1.2rem 1.4rem;transition:all 0.2s}
+.cert-card:hover{border-color:rgba(243,156,18,0.4);background:rgba(243,156,18,0.05)}
+.cert-issuer{font-size:0.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:500;margin-bottom:0.3rem}
+.cert-name{font-size:0.9rem;color:var(--white);font-weight:500;line-height:1.4;margin-bottom:0.4rem}
+.cert-date{font-size:0.75rem;color:rgba(255,255,255,0.4)}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact-info{display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px}
+.contact-icon{width:38px;height:38px;border-radius:8px;background:rgba(41,128,185,0.2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-item .label{font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.5px}
+.contact-item .val{font-size:0.9rem;color:var(--white);font-weight:400;margin-top:0.1rem}
+.contact-cta{background:linear-gradient(135deg,rgba(41,128,185,0.15),rgba(243,156,18,0.08));border:1px solid rgba(41,128,185,0.25);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;justify-content:center}
+.contact-cta h3{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:0.8rem}
+.contact-cta p{font-size:0.9rem;color:rgba(255,255,255,0.55);line-height:1.6;font-weight:300;margin-bottom:1.5rem}
+
+footer{padding:2rem;text-align:center;border-top:1px solid rgba(255,255,255,0.06)}
+footer p{font-size:0.8rem;color:rgba(255,255,255,0.3)}
+footer span{color:var(--accent)}
+
+@media(max-width:640px){
+  .contact-grid{grid-template-columns:1fr}
+  .hero-stats{gap:2rem}
+  .nav-links{display:none}
+  .exp-card{flex-direction:column}
+}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AM<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>
+      <span class="name">Ansin Madhav S J</span>
+      <span class="role">Tech · Educator · Creator</span>
+    </h1>
+    <p class="hero-desc">MCA Graduate · Software Developer · AI & ML Certified · CS Educator · Digital Marketer & Content Creator based in Kerala, India.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#experience" class="btn-secondary">View my work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="num">1<span>+</span></div><div class="label">Year teaching</div></div>
+      <div class="stat-item"><div class="num">8<span>+</span></div><div class="label">Certifications</div></div>
+      <div class="stat-item"><div class="num">40<span>%</span></div><div class="label">Client growth driven</div></div>
+      <div class="stat-item"><div class="num">4<span>+</span></div><div class="label">Languages spoken</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner fade-in">
+    <p class="section-label">Who I am</p>
+    <h2 class="section-title">I don't just build tech —<br>I teach it & market it</h2>
+    <p class="section-sub">A rare combination of technical depth, teaching ability, and creative storytelling.</p>
+    <div class="about-grid">
+      <div class="about-card"><div class="icon">💻</div><h3>Software Developer</h3><p>Built full-stack web apps using React JS and Node JS. Experienced in both frontend and backend development with a strong CS foundation.</p></div>
+      <div class="about-card"><div class="icon">🎓</div><h3>CS Educator</h3><p>1 year of teaching Computer Science across multiple coaching centres. Passionate about making complex concepts simple and engaging.</p></div>
+      <div class="about-card"><div class="icon">🤖</div><h3>AI & ML Enthusiast</h3><p>Certified in Artificial Intelligence, Machine Learning, Generative AI, and AWS DevOps. Building skills at the cutting edge of technology.</p></div>
+      <div class="about-card"><div class="icon">📱</div><h3>Digital Marketer & Creator</h3><p>SEM, social media marketing, video editing, and content creation. Drove 40% client growth through digital strategy at Gravity Architects.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-bg">
+  <div class="section-inner fade-in">
+    <p class="section-label">What I work with</p>
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">A versatile toolkit spanning development, AI, marketing, and creative tools.</p>
+    <div class="skills-grid">
+      <div class="skill-cat"><h4>Development</h4><div class="skill-tags"><span class="skill-tag">React JS</span><span class="skill-tag">Node JS</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Python</span><span class="skill-tag">HTML/CSS</span><span class="skill-tag">Java</span><span class="skill-tag">C/C++</span></div></div>
+      <div class="skill-cat"><h4>AI / Cloud</h4><div class="skill-tags"><span class="skill-tag">Machine Learning</span><span class="skill-tag">Generative AI</span><span class="skill-tag">AWS DevOps</span><span class="skill-tag">No-Code AI</span><span class="skill-tag">AI Automation</span></div></div>
+      <div class="skill-cat"><h4>Marketing</h4><div class="skill-tags"><span class="skill-tag">SEM</span><span class="skill-tag">Social Media</span><span class="skill-tag">Content Strategy</span><span class="skill-tag">Digital Marketing</span></div></div>
+      <div class="skill-cat"><h4>Creative Tools</h4><div class="skill-tags"><span class="skill-tag">Canva</span><span class="skill-tag">CapCut</span><span class="skill-tag">Video Editing</span><span class="skill-tag">Graphic Design</span><span class="skill-tag">Photography</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner fade-in">
+    <p class="section-label">My journey</p>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">Real-world roles across development, education, and digital marketing.</p>
+    <div class="exp-list">
+      <div class="exp-card"><div class="exp-dot">🎓</div><div class="exp-body"><div class="exp-top"><span class="exp-title">Computer Science Teacher</span><span class="exp-duration">2023 – 2024</span></div><div class="exp-company">Tuition Academy · Doctor's Academy · Steps Entrance Coaching</div><p class="exp-desc">Taught core CS concepts to students across 3 institutions. Developed engaging lesson plans, simplifying programming, algorithms, and data structures for diverse learners.</p></div></div>
+      <div class="exp-card"><div class="exp-dot">🏗️</div><div class="exp-body"><div class="exp-top"><span class="exp-title">Technical Head</span><span class="exp-duration">1 Year</span></div><div class="exp-company">Gravity Architects and Builders</div><p class="exp-desc">Led all technical and digital operations. Drove a 40% increase in client pool through strategic social media campaigns, website management, and digital branding.</p></div></div>
+      <div class="exp-card"><div class="exp-dot">💻</div><div class="exp-body"><div class="exp-top"><span class="exp-title">Software Developer</span><span class="exp-duration">6 Months</span></div><div class="exp-company">Faroo International LLC</div><p class="exp-desc">Developed and maintained web applications using React JS (frontend) and Node JS (backend). Built Bookish — a book review web app. Contributed to R&D and app maintenance.</p></div></div>
+      <div class="exp-card"><div class="exp-dot">🚀</div><div class="exp-body"><div class="exp-top"><span class="exp-title">EdTech Contributor</span><span class="exp-duration">Part-time</span></div><div class="exp-company">Raksha EDU Online (Startup)</div><p class="exp-desc">Contributed to an online schooling startup. Gained hands-on experience in EdTech content development and digital learning programme delivery.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="certs-bg">
+  <div class="section-inner fade-in">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-sub">Certified across AI, ML, Cloud, and emerging technologies.</p>
+    <div class="certs-grid">
+      <div class="cert-card"><div class="cert-issuer">Chandigarh University</div><div class="cert-name">Artificial Intelligence: Basics to Advanced</div><div class="cert-date">Mar 2026</div></div>
+      <div class="cert-card"><div class="cert-issuer">Chandigarh University</div><div class="cert-name">Mastering Machine Learning: Basics to Advanced</div><div class="cert-date">Feb 2026</div></div>
+      <div class="cert-card"><div class="cert-issuer">Chandigarh University</div><div class="cert-name">DevOps on AWS Specialization</div><div class="cert-date">Feb 2026</div></div>
+      <div class="cert-card"><div class="cert-issuer">Chandigarh University</div><div class="cert-name">Generative AI Assessment</div><div class="cert-date">Feb 2026</div></div>
+      <div class="cert-card"><div class="cert-issuer">Coursera</div><div class="cert-name">Interactive & Immersive Experiences with Generative AI</div><div class="cert-date">Apr 2026</div></div>
+      <div class="cert-card"><div class="cert-issuer">Coursera</div><div class="cert-name">Build Dynamic No-Code Apps</div><div class="cert-date">Apr 2026</div></div>
+      <div class="cert-card"><div class="cert-issuer">Coursera</div><div class="cert-name">Automate Invoice Data Entry with AI</div><div class="cert-date">Feb 2026</div></div>
+      <div class="cert-card"><div class="cert-issuer">Chandigarh University</div><div class="cert-name">AI-Based Energy Demand Prediction for Beginners</div><div class="cert-date">Mar 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner fade-in">
+    <p class="section-label">Let's connect</p>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Open to full-time roles, freelance projects, and collaborations.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item"><div class="contact-icon">📞</div><div><div class="label">Phone</div><div class="val">8075216594</div></div></div>
+        <div class="contact-item"><div class="contact-icon">✉️</div><div><div class="label">Email</div><div class="val">ansinmadhavsj@gmail.com</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div><div class="label">Location</div><div class="val">Kozhikode, Kerala, India</div></div></div>
+        <div class="contact-item"><div class="contact-icon">🔗</div><div><div class="label">LinkedIn</div><div class="val">linkedin.com/in/ansinmadhav</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📸</div><div><div class="label">Instagram</div><div class="val">@ansin.madhav</div></div></div>
+      </div>
+      <div class="contact-cta">
+        <h3>Ready to work together?</h3>
+        <p>Whether you're looking for a developer, an educator, a content creator, or a digital marketer — I bring all of these to the table.</p>
+        <a href="mailto:ansinmadhavsj@gmail.com" class="btn-primary">Send me an email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built with passion · <span>Ansin Madhav S J</span> · 2025</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, {threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
